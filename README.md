@@ -2,6 +2,8 @@
 
 A beautiful, modern CSV viewer with Progressive Web App capabilities. View, sort, and manage CSV files with an elegant dark-themed interface.
 
+**Live:** <https://vidkuralt.github.io/CSV_reader/csv-viewer.html>
+
 ## ✨ Features
 
 ### Core Features
@@ -87,12 +89,14 @@ Simply open `csv-viewer.html` in any modern web browser (Chrome, Edge, Firefox, 
 
 ### File Structure
 ```
-csv-viewer-pro/
-├── csv-viewer.html      # Main application file
+CSV_reader/
+├── index.html          # Redirects to csv-viewer.html
+├── csv-viewer.html     # Main application file
 ├── manifest.json        # PWA manifest configuration
 ├── service-worker.js    # Service worker for offline support
 ├── icon-192.png        # App icon (192x192)
 ├── icon-512.png        # App icon (512x512)
+├── images/             # Favicons
 └── README.md           # This file
 ```
 
