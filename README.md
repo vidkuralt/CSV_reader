@@ -100,9 +100,7 @@ CSV_reader/
 ├── fonts/              # Bundled fonts (OFL)
 ├── manifest.json        # PWA manifest configuration
 ├── service-worker.js    # Service worker for offline support
-├── icon-192.png        # App icon (192x192)
-├── icon-512.png        # App icon (512x512)
-├── images/             # Favicons
+├── icon-*.png          # App icons (32 to 512 px)
 └── README.md           # This file
 ```
 

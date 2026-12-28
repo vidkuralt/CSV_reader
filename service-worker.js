@@ -1,9 +1,9 @@
 // Offline copy of the app. The saved version is served at once and refreshed in the background,
 // so a new release shows up on the next visit. CSV files never pass through here.
-const CACHE = 'csv-viewer-pro-v2';
+const CACHE = 'csv-viewer-pro-v3';
 const FILES = [
   './', 'csv-viewer.html', 'viewer.js', 'csv-worker.js', 'manifest.json', 'icon-192.png', 'icon-512.png',
-  'images/favicon-32x32.png', 'images/favicon-96x96.png', 'images/apple-icon-180x180.png',
+  'icon-32.png', 'icon-96.png', 'icon-180.png',
   'fonts/dm-serif-display-latin-400-normal.woff2', 'fonts/dm-serif-display-latin-ext-400-normal.woff2',
   'fonts/ibm-plex-mono-latin-400-normal.woff2', 'fonts/ibm-plex-mono-latin-ext-400-normal.woff2',
   'fonts/instrument-sans-latin-wght-normal.woff2', 'fonts/instrument-sans-latin-ext-wght-normal.woff2',
