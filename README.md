@@ -11,6 +11,9 @@ A beautiful, modern CSV viewer with Progressive Web App capabilities. View, sort
 - **File Browser**: Click to browse and select CSV files
 - **Column Sorting**: Click column headers to sort (ascending → descending → original)
 - **Copy to Clipboard**: Click any cell to instantly copy its value
+- **Very Large Files**: Opens files of several gigabytes; only the rows on screen are read into memory
+- **Column Width**: Drag the line between two headers
+- **Formats**: `.csv`, `.tsv` and `.txt`; comma, semicolon, tab or `|` (detected automatically); UTF-8, UTF-16 and Windows-1250
 - **Live Statistics**: Real-time display of rows, columns, and file size
 
 ### Progressive Web App Features
@@ -18,7 +21,7 @@ A beautiful, modern CSV viewer with Progressive Web App capabilities. View, sort
 - **Offline Support**: Works without internet connection after first load
 - **Fast Loading**: Cached resources for instant startup
 - **Auto-Updates**: Automatically updates to the latest version
-- **Desktop Integration**: Runs in its own window like a native app
+- **Desktop Integration**: Runs in its own window; in Chrome and Edge, CSV files can be opened with it by double click
 - **Cross-Platform**: Works on all modern devices and operating systems
 
 ## 🚀 Installation
@@ -83,7 +86,7 @@ Simply open `csv-viewer.html` in any modern web browser (Chrome, Edge, Firefox, 
 - **HTML5**: Semantic markup with PWA support
 - **CSS3**: Modern styling with animations and gradients
 - **JavaScript**: Vanilla JS for optimal performance
-- **PapaParse**: Robust CSV parsing library
+- **Web Worker**: Reads and sorts files in the background, without external libraries
 - **Service Worker**: Offline functionality and caching
 - **Web Manifest**: PWA configuration and metadata
 
@@ -91,7 +94,10 @@ Simply open `csv-viewer.html` in any modern web browser (Chrome, Edge, Firefox, 
 ```
 CSV_reader/
 ├── index.html          # Redirects to csv-viewer.html
-├── csv-viewer.html     # Main application file
+├── csv-viewer.html     # Page and styles
+├── viewer.js           # Table, scrolling, sorting controls
+├── csv-worker.js       # Reads, indexes and sorts the file
+├── fonts/              # Bundled fonts (OFL)
 ├── manifest.json        # PWA manifest configuration
 ├── service-worker.js    # Service worker for offline support
 ├── icon-192.png        # App icon (192x192)
@@ -100,12 +106,15 @@ CSV_reader/
 └── README.md           # This file
 ```
 
+### How Large Files Work
+The file is read once in 8 MB steps and only the position of each row is stored (12 bytes per row). Visible rows are then read from disk on demand. Sorting reads a single column and produces a new row order. Columns with more than 300,000 different texts are sorted by their first 64 bytes.
+
 ### Browser Compatibility
-- ✅ Chrome 90+
-- ✅ Edge 90+
-- ✅ Firefox 88+
-- ✅ Safari 14+
-- ✅ Opera 76+
+- ✅ Chrome 105+
+- ✅ Edge 105+
+- ✅ Firefox 121+
+- ✅ Safari 15.4+
+- ✅ Opera 91+
 
 ### PWA Features Support
 - ✅ Installable on all platforms
@@ -124,7 +133,7 @@ CSV_reader/
 
 ## 💡 Tips & Tricks
 
-1. **Large Files**: The app can handle large CSV files, but performance depends on your device
+1. **Large Files**: The first rows appear at once, the rest is indexed in the background. A 1.1 GB file with 10 million rows took about 10 seconds and 120 MB of memory in testing. Sorting needs more: up to about 1 GB for that file
 2. **Offline Use**: After first load, the app works completely offline
 3. **Keyboard Shortcuts**: Use Ctrl+C (Cmd+C on Mac) after clicking a cell for alternative copying
 4. **Multiple Windows**: Install the app to open multiple CSV files in separate windows
@@ -139,7 +148,7 @@ CSV_reader/
 ### CSV not loading
 - Verify the file is a valid CSV format
 - Check that the file isn't corrupted
-- Try a smaller file to test functionality
+- If the message says the file can no longer be read, it was moved or changed while open; open it again
 
 ### Sorting not working
 - Ensure the CSV has headers in the first row

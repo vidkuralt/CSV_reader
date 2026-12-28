@@ -21,7 +21,10 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["productivity", "utilities"],
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
   "shortcuts": [
     {
       "name": "Open CSV Viewer",
@@ -34,6 +37,21 @@
           "sizes": "192x192"
         }
       ]
+    }
+  ],
+  "id": "./csv-viewer.html",
+  "scope": "./",
+  "file_handlers": [
+    {
+      "action": "./csv-viewer.html",
+      "accept": {
+        "text/csv": [
+          ".csv"
+        ],
+        "text/tab-separated-values": [
+          ".tsv"
+        ]
+      }
     }
   ]
 }
